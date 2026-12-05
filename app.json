@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ranking/ranking",
+    "pages/almanac/almanac"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#05070d",
+    "navigationBarTitleText": "今日运势",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#05070d",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,126 @@
+.page {
+  padding: 24rpx 32rpx calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.head {
+  padding: 28rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.head-date {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.head-chong {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.group {
+  margin-top: 36rpx;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+}
+
+.dot-top { background: var(--red); }
+.dot-good { background: var(--gold); }
+.dot-mid { background: #8b94a3; }
+.dot-low { background: #55677e; }
+
+.group-name {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.group-count {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.item {
+  padding: 24rpx 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.item.mine {
+  border-color: var(--red);
+  box-shadow: 0 6rpx 24rpx rgba(224, 139, 118, 0.16);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.no {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--gold);
+  width: 96rpx;
+}
+
+.item.mine .no {
+  color: var(--red);
+}
+
+.emoji {
+  font-size: 40rpx;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.mine-tag {
+  font-size: 20rpx;
+  color: #fbf6ea;
+  background: var(--red-deep);
+  border-radius: 8rpx;
+  padding: 2rpx 12rpx;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.star-line {
+  display: block;
+  font-size: 24rpx;
+  color: var(--gold);
+  margin-top: 8rpx;
+}
+
+.text {
+  display: block;
+  font-size: 27rpx;
+  color: var(--ink);
+  line-height: 1.75;
+  margin-top: 14rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed var(--line);
+}
+
+.to-almanac {
+  text-align: center;
+  margin-top: 36rpx;
+  font-size: 28rpx;
+  color: var(--red);
+}

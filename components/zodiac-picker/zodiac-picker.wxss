@@ -1,0 +1,92 @@
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 12, 0.62);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  background: linear-gradient(180deg, #16233c 0%, #0e1728 100%);
+  border-top: 1rpx solid rgba(212, 175, 55, 0.35);
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 36rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  animation: slide-up 0.28s ease-out;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(30%); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-head {
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.sheet-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sheet-sub {
+  display: block;
+  font-size: 24rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+}
+
+.cell {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2rpx solid var(--line);
+  border-radius: 16rpx;
+  padding: 20rpx 0 14rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cell.active {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.cell-emoji {
+  font-size: 52rpx;
+  line-height: 1.2;
+}
+
+.cell-name {
+  font-size: 26rpx;
+  color: var(--ink);
+  margin-top: 6rpx;
+}
+
+.cell-zhi {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.cell.active .cell-zhi {
+  color: var(--gold);
+}
+
+.sheet-close {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--ink-2);
+  padding: 14rpx 0;
+  border-top: 1rpx solid var(--line);
+}

@@ -1,0 +1,20 @@
+name: 问题反馈
+description: 报告运行、显示或规则实现问题
+body:
+  - type: textarea
+    attributes:
+      label: 发生了什么
+      description: 请说明操作步骤、实际结果和期望结果。日期相关问题请写出公历日期和生肖。
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 运行环境
+      placeholder: 例如 Android / Chrome，或 Windows / 微信开发者工具
+  - type: input
+    attributes:
+      label: 项目版本或体验地址
+  - type: textarea
+    attributes:
+      label: 截图或补充信息
+      description: 请勿提交个人账号、密钥或无关个人信息。

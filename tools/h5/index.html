@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>今日运势 · 黄历生肖</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="黄历 · 十二生肖每日运势">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <meta property="og:image" content="{{SOCIAL_IMAGE}}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{SITE_URL}}">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/bg.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-img"></div>
+  <canvas id="stars"></canvas>
+  <div id="app">
+    <header class="head">
+      <div id="topline" class="topline serif"></div>
+      <div id="dateBig" class="date-big serif"></div>
+      <div id="dateSub" class="date-sub serif"></div>
+    </header>
+
+    <!-- 卡牌区：今天的那叠卡 + 明天的那张卡（上滑时从下方升上来，与今天这张一起移动） -->
+    <div class="cf-wrap">
+      <main class="cf-stage" id="cfStage"></main>
+      <div class="peek-layer" id="peekLayer">
+        <div class="peek-veil" id="peekVeil"></div>
+        <div class="peek-card" id="peekCard">
+          <div class="zo-row">
+            <span class="zo-emoji" id="peekEmoji"></span>
+            <span class="zo-name serif" id="peekName"></span>
+            <span class="peek-tag">明日</span>
+            <span class="tier" id="peekTier"></span>
+          </div>
+          <div class="star-line serif" id="peekStar"></div>
+          <div class="fortune-text" id="peekText"></div>
+          <div class="flip-hint">✦ 点一下放回 ✦</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn" id="btnAlmanac">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg>
+        <span>今日黄历</span>
+      </button>
+      <button class="nav-btn" id="btnPick">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <span>我的生肖</span>
+      </button>
+      <button class="nav-btn" id="btnRank">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-7M12 20V8M18 20v-4"/></svg>
+        <span>生肖运势</span>
+      </button>
+    </nav>
+
+    <footer class="foot">
+      <div class="wish serif">愿 国泰民安 · 风调雨顺 · 家和人乐 · 各得其所</div>
+      <div class="disclaimer">内容源自传统黄历民俗，仅供娱乐参考</div>
+      <a href="{{REPOSITORY_URL}}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;color:inherit;font-size:11px;opacity:.65;text-underline-offset:3px">GitHub · 开源项目</a>
+    </footer>
+  </div>
+
+  <!-- 明天那张卡停在原位时，压暗页面其它部分（卡牌区本身不被它盖住） -->
+  <div class="peek-mask" id="peekMask"></div>
+
+  <!-- 底部滑出面板：遮罩 + 黄历 / 排行 / 生肖选择 -->
+  <div class="mask" id="sheetMask"></div>
+
+  <section class="sheet" id="sheet-almanac">
+    <button class="sheet-close" data-close>×</button>
+    <div class="grip"></div>
+    <div class="sheet-title serif" id="almanacTitle">今日黄历</div>
+    <div class="sheet-body" id="panel-almanac"></div>
+  </section>
+
+  <section class="sheet" id="sheet-ranking">
+    <button class="sheet-close" data-close>×</button>
+    <div class="grip"></div>
+    <div class="sheet-title serif">十二生肖今日运势</div>
+    <div class="sheet-body" id="panel-ranking"></div>
+  </section>
+
+  <section class="sheet" id="sheet-picker">
+    <button class="sheet-close" data-close>×</button>
+    <div class="grip"></div>
+    <div class="sheet-title serif">选择你的生肖</div>
+    <div class="sheet-sub">只保存在本机，无需任何授权</div>
+    <div class="grid" id="zodiacGrid"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "huangli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "黄历与十二生肖每日运势，微信小程序和网页共用内容引擎。",
+  "license": "MIT",
+  "author": "finnian601-lab",
+  "repository": { "type": "git", "url": "https://github.com/finnian601-lab/huangli.git" },
+  "homepage": "https://finnian601-lab.github.io/huangli/",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node tools/build-h5.js && node tools/serve-h5.js",
+    "start": "node tools/serve-h5.js",
+    "preview": "node tools/serve-h5.js",
+    "build": "node tools/build-h5.js",
+    "test": "node tools/verify-all.js",
+    "test:package": "node tools/verify-public-package.js",
+    "copy:validate": "node tools/validate-editorial.js editorial/copy-library.authored.json",
+    "copy:preview": "node tools/preview-editorial.js",
+    "analyze:repetition": "node tools/analyze-repetition.js 730"
+  },
+  "dependencies": { "esbuild": "0.28.2", "lunar-javascript": "1.7.7" }
+}

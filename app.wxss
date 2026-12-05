@@ -1,0 +1,133 @@
+/* 全局：暗夜鎏金国潮 · 夜空底 · 鎏金文字 · 衬线标题 */
+page {
+  --paper: #05070d;
+  --paper-deep: #0a1220;
+  --card: rgba(16, 27, 46, 0.78);
+  --ink: #f2ead9;
+  --ink-2: #c4cad6;
+  --ink-3: #8b94a3;
+  --red: #e08b76;
+  --red-deep: #b35940;
+  --gold: #e2c68c;
+  --gold-deep: #a5814a;
+  --gold-soft: #b99a55;
+  --green: #8fce9f;
+  --line: rgba(212, 175, 55, 0.22);
+  background: #05070d;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 夜空背景图与星尘微闪：各页 wxml 以 .page-bg / .sky 引入。
+   .page 自建层叠上下文，保证负 z 的背景层垫在 page 根背景之上、内容之下 */
+.page {
+  position: relative;
+  z-index: 0;
+}
+
+.page-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sky .s1,
+.sky .s2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rpx;
+  height: 3rpx;
+  border-radius: 50%;
+}
+
+.sky .s1 {
+  box-shadow:
+    92rpx 170rpx 0 2rpx rgba(232, 204, 143, 0.7),
+    300rpx 320rpx 0 1rpx rgba(232, 204, 143, 0.5),
+    500rpx 120rpx 0 2rpx rgba(232, 204, 143, 0.65),
+    622rpx 260rpx 0 1rpx rgba(232, 204, 143, 0.45),
+    700rpx 480rpx 0 2rpx rgba(232, 204, 143, 0.6),
+    160rpx 560rpx 0 1rpx rgba(232, 204, 143, 0.4),
+    420rpx 420rpx 0 1rpx rgba(240, 244, 250, 0.55);
+  animation: twinkle-a 5s ease-in-out infinite alternate;
+}
+
+.sky .s2 {
+  box-shadow:
+    60rpx 700rpx 0 1rpx rgba(232, 204, 143, 0.45),
+    260rpx 880rpx 0 2rpx rgba(232, 204, 143, 0.55),
+    540rpx 760rpx 0 1rpx rgba(232, 204, 143, 0.4),
+    660rpx 1020rpx 0 1rpx rgba(240, 244, 250, 0.4),
+    200rpx 1180rpx 0 2rpx rgba(232, 204, 143, 0.5),
+    400rpx 1300rpx 0 1rpx rgba(232, 204, 143, 0.35);
+  animation: twinkle-b 7s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle-a {
+  from { opacity: 0.25; }
+  to { opacity: 0.9; }
+}
+
+@keyframes twinkle-b {
+  from { opacity: 0.7; }
+  to { opacity: 0.15; }
+}
+
+.serif {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+}
+
+.section-title {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  width: 10rpx;
+  height: 34rpx;
+  background: var(--gold);
+  border-radius: 6rpx;
+  margin-right: 16rpx;
+}
+
+.card {
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.35);
+}
+
+.tiny {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--ink-3);
+  padding: 30rpx 0 50rpx;
+}

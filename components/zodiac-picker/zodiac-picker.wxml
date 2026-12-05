@@ -1,0 +1,22 @@
+<view class="mask" wx:if="{{show}}" bindtap="onClose">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-head">
+      <text class="sheet-title serif">选择你的生肖</text>
+      <text class="sheet-sub">只保存在本机，无需任何授权</text>
+    </view>
+    <view class="grid">
+      <view
+        wx:for="{{cells}}"
+        wx:key="branch"
+        class="cell {{current === item.branch ? 'active' : ''}}"
+        data-branch="{{item.branch}}"
+        bindtap="onPick"
+      >
+        <text class="cell-emoji">{{item.emoji}}</text>
+        <text class="cell-name">属{{item.zodiac}}</text>
+        <text class="cell-zhi">{{item.zhi}}</text>
+      </view>
+    </view>
+    <view class="sheet-close" bindtap="onClose">关闭</view>
+  </view>
+</view>

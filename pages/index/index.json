@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "今日运势",
+  "usingComponents": {
+    "zodiac-picker": "/components/zodiac-picker/zodiac-picker"
+  }
+}

@@ -1,0 +1,271 @@
+.page {
+  padding: 24rpx 32rpx calc(30rpx + env(safe-area-inset-bottom));
+}
+
+/* 头部 */
+.head {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.head-date {
+  font-size: 30rpx;
+  color: var(--ink-2);
+}
+
+.head-lunar {
+  display: flex;
+  align-items: baseline;
+  gap: 20rpx;
+}
+
+.lunar-big {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lunar-gz {
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+
+.head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.badge {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  padding: 4rpx 20rpx;
+}
+
+.badge-good {
+  color: var(--red);
+  border-color: var(--red);
+  background: rgba(168, 64, 47, 0.06);
+}
+
+.badge-bad {
+  color: #9fb2c8;
+  border-color: rgba(159, 178, 200, 0.45);
+}
+
+/* 宜忌 */
+.yiji {
+  display: flex;
+  gap: 20rpx;
+}
+
+.yj {
+  flex: 1;
+  padding: 24rpx;
+}
+
+.yj-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 14rpx;
+}
+
+.yiji-yi .yj-title { color: var(--green); }
+.yiji-ji .yj-title { color: var(--red); }
+
+.yj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.yj-tag {
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 10rpx;
+  background: rgba(5, 7, 13, 0.5);
+  color: var(--ink-2);
+}
+
+.yiji-yi .yj-tag { color: var(--green); background: rgba(74, 124, 89, 0.08); }
+.yiji-ji .yj-tag { color: var(--red); background: rgba(168, 64, 47, 0.07); }
+
+/* 冲煞等 */
+.block {
+  padding: 8rpx 28rpx;
+}
+
+.kv {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx dashed var(--line);
+}
+
+.kv:last-child { border-bottom: none; }
+
+.k {
+  flex-shrink: 0;
+  width: 130rpx;
+  font-size: 26rpx;
+  color: var(--ink-3);
+}
+
+.v {
+  font-size: 27rpx;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* 方位 */
+.pos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.pos {
+  padding: 22rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.pos-name {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.pos-dir {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* 吉时 */
+.jishi {
+  padding: 20rpx 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.js-item {
+  background: rgba(5, 7, 13, 0.5);
+  border-radius: 12rpx;
+  padding: 12rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rpx;
+}
+
+.js-zhi {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.js-range {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+/* 穿衣 */
+.dress {
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+  border-left: 8rpx solid var(--gold-soft);
+}
+
+.dress-g1 { border-left-color: var(--red); }
+.dress-g2 { border-left-color: var(--gold-soft); }
+.dress-g3 { border-left-color: #8b94a3; }
+.dress-g4 { border-left-color: #6e8296; }
+.dress-g5 { border-left-color: #55677e; }
+
+.dress-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+  flex-wrap: wrap;
+}
+
+.dress-grade {
+  font-size: 24rpx;
+  color: #fbf6ea;
+  background: var(--gold-deep);
+  border-radius: 8rpx;
+  padding: 2rpx 12rpx;
+}
+
+.dress-grade-g1 { background: var(--red-deep); }
+.dress-grade-g4,
+.dress-grade-g5 { background: #55677e; }
+
+.dress-label {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.dress-elem {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.dress-tagline {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: var(--gold);
+}
+
+.dress-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  margin: 18rpx 0;
+}
+
+.dc {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.dc-dot {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--line);
+}
+
+.dc-name {
+  font-size: 24rpx;
+  color: var(--ink-2);
+}
+
+.dress-note {
+  display: block;
+  font-size: 25rpx;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.dress-gems {
+  display: block;
+  margin-top: 10rpx;
+}
+
+.wish {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--gold);
+  letter-spacing: 4rpx;
+  margin-top: 44rpx;
+}

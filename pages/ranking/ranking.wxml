@@ -1,0 +1,38 @@
+<view class="page">
+  <image class="page-bg" src="/assets/bg.jpg" mode="aspectFill" />
+  <view class="sky"><view class="s1"></view><view class="s2"></view></view>
+
+  <view class="head card">
+    <text class="head-date serif">{{dateLine}}</text>
+    <text class="head-chong" wx:if="{{inWindow}}">{{chongLine}}</text>
+  </view>
+
+  <view class="group" wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+    <view class="group-head">
+      <view class="dot dot-{{group.key}}"></view>
+      <text class="group-name serif">{{group.name}}</text>
+      <text class="group-count">{{group.items.length}}席</text>
+    </view>
+
+    <view
+      wx:for="{{group.items}}"
+      wx:key="branch"
+      class="item card {{myBranch === item.branch ? 'mine' : ''}}"
+      data-branch="{{item.branch}}"
+      bindtap="onToggle"
+    >
+      <view class="item-row">
+        <text wx:if="{{item.rank}}" class="no serif">NO.{{item.rank}}</text>
+        <text class="emoji">{{item.emoji}}</text>
+        <text class="name serif">属{{item.zodiac}}</text>
+        <text class="mine-tag" wx:if="{{myBranch === item.branch}}">我的</text>
+        <text class="arrow">{{expanded[item.branch] ? '收起' : '展开'}}</text>
+      </view>
+      <text class="star-line">{{item.starLine}}</text>
+      <text class="text" wx:if="{{expanded[item.branch]}}">{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="to-almanac" bindtap="goAlmanac">查看今日黄历与穿衣指南 ›</view>
+  <view class="disclaimer">内容源自传统黄历民俗，仅供娱乐参考</view>
+</view>

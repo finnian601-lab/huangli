@@ -1,0 +1,213 @@
+<view class="page">
+  <image class="page-bg" src="/assets/bg.jpg" mode="aspectFill" />
+  <view class="sky"><view class="s1"></view><view class="s2"></view></view>
+
+  <!-- 日期头（demo 同款）：金线夹注 · 鎏金大字 · 干支细行 -->
+  <view class="date-head">
+    <view class="topline serif"><text>{{topline}}</text></view>
+    <text class="date-big serif">{{dateBig}}</text>
+    <view class="date-sub serif" wx:if="{{inWindow}}">
+      <text>{{monthGz}}月 {{dayGz}}日 · </text>
+      <text class="wx-b">{{dayWuxing}}日</text>
+      <text> · {{chongLine}}</text>
+    </view>
+    <view class="date-sub serif" wx:else>
+      <text>五行属</text><text class="wx-b">{{dayWuxing}}</text>
+    </view>
+  </view>
+
+  <!-- 生肖卡轮盘：鼠→猪固定序，左右滑动换生肖，点击翻面；在正中那张卡上上滑，今天这张飞出去、明天这张升上来 -->
+  <!-- touchmove 用 catch：卡牌区域的竖向滑动留给「上滑看明天」，不再带动页面滚动 -->
+  <view class="cf-wrap">
+    <view
+      class="cf-stage"
+      bindtouchstart="onTouchStart"
+      catchtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+      bindtap="onStageTap"
+    >
+      <view
+        class="cf-card {{animating ? 'cf-anim' : ''}}"
+        wx:for="{{cards}}"
+        wx:key="branch"
+        style="{{styles[index]}}"
+        data-idx="{{index}}"
+        bindtap="onCardTap"
+      >
+        <view class="cf-inner {{flips[index] ? 'cf-flipped' : ''}}">
+          <!-- 默认面：生肖头像 -->
+          <view class="face cf-front">
+            <view class="cf-seal-wrap">
+              <view class="seal">
+                <text class="seal-emoji">{{item.emoji}}</text>
+              </view>
+              <text class="zo-char serif">{{item.zodiac}}</text>
+            </view>
+            <text class="flip-hint" wx:if="{{centers[index]}}">{{hasZodiac ? '✦ 点我翻看运势 ✦' : '✦ 点我选生肖 ✦'}}</text>
+          </view>
+          <!-- 翻面：今日运势文字 -->
+          <view class="face cf-back">
+            <view class="zo-row">
+              <text class="zo-emoji">{{item.emoji}}</text>
+              <text class="zo-name serif">属{{item.zodiac}}</text>
+              <text class="tier tier-{{item.tier}}">{{item.tierName}}</text>
+            </view>
+            <text class="star-line">{{item.starLine}}</text>
+            <text class="fortune-text {{item.compact ? 'compact' : ''}}">{{item.text}}</text>
+            <text class="flip-hint" wx:if="{{centers[index]}}">{{canPeek ? '✦ 上滑看明日运势 ✦' : '✦ 点我翻回生肖 ✦'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 明天那张卡：与卡牌区同一边界的裁剪层，平时停在下方待命，上滑时从底边升上来补到原位 -->
+    <view class="peek-layer">
+      <view class="peek-veil" style="opacity: {{peekDim}};"></view>
+      <view class="peek-card" wx:if="{{peek}}" style="transform: translateY({{peekY}}rpx);">
+        <view class="zo-row">
+          <text class="zo-emoji">{{peek.emoji}}</text>
+          <text class="zo-name serif">属{{peek.zodiac}}</text>
+          <text class="peek-tag">明日</text>
+          <text class="tier tier-{{peek.tier}}">{{peek.tierName}}</text>
+        </view>
+        <text class="star-line">{{peek.starLine}}</text>
+        <text class="fortune-text {{peek.compact ? 'compact' : ''}}">{{peek.text}}</text>
+        <text class="flip-hint">✦ 点一下放回 ✦</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航（demo 同款）：三按钮弹出面板 -->
+  <view class="nav">
+    <view class="nav-btn" bindtap="toggleSheet" data-sheet="almanac">
+      <text class="nav-ico">📅</text>
+      <text class="nav-txt">今日黄历</text>
+    </view>
+    <view class="nav-btn" bindtap="openPicker">
+      <text class="nav-ico">🔯</text>
+      <text class="nav-txt">我的生肖</text>
+    </view>
+    <view class="nav-btn" bindtap="toggleSheet" data-sheet="ranking">
+      <text class="nav-ico">🏆</text>
+      <text class="nav-txt">生肖运势</text>
+    </view>
+  </view>
+
+  <view class="disclaimer">内容源自传统黄历民俗，仅供娱乐参考</view>
+
+  <!-- 明天那张停在原位时，压暗页面其它部分（卡牌区本身不被它盖住）；点一下换回今天 -->
+  <view class="peek-mask {{peekMaskOn ? 'on' : ''}}" style="opacity: {{peekDim}};" bindtap="onStageTap"></view>
+
+  <!-- 面板遮罩 -->
+  <view class="sheet-mask {{openSheet ? 'open' : ''}}" bindtap="closeSheet"></view>
+
+  <!-- 排行面板 -->
+  <view class="sheet-panel {{openSheet === 'ranking' ? 'open' : ''}}">
+    <view class="grip"></view>
+    <text class="sheet-title serif">十二生肖今日运势</text>
+    <view class="sheet-close" bindtap="closeSheet">✕</view>
+    <scroll-view scroll-y class="sheet-body">
+      <view class="group" wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+        <view class="group-head">
+          <view class="dot dot-{{group.key}}"></view>
+          <text class="group-name serif">{{group.name}}</text>
+          <text class="group-count">{{group.items.length}}席</text>
+        </view>
+        <view
+          wx:for="{{group.items}}"
+          wx:key="branch"
+          class="item {{myBranch === item.branch ? 'mine' : ''}}"
+          data-branch="{{item.branch}}"
+          bindtap="onToggle"
+        >
+          <view class="item-row">
+            <text wx:if="{{item.rank}}" class="no serif">NO.{{item.rank}}</text>
+            <text class="emoji">{{item.emoji}}</text>
+            <text class="name serif">属{{item.zodiac}}</text>
+            <text class="mine-tag" wx:if="{{myBranch === item.branch}}">我的</text>
+            <text class="arrow">{{expanded[item.branch] ? '收起' : '展开'}}</text>
+          </view>
+          <text class="star-line">{{item.starLine}}</text>
+          <text class="text" wx:if="{{expanded[item.branch]}}">{{item.text}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 黄历面板 -->
+  <view class="sheet-panel {{openSheet === 'almanac' ? 'open' : ''}}">
+    <view class="grip"></view>
+    <text class="sheet-title serif">今日黄历{{inWindow ? ' · ' + dayGz + '日' : ''}}</text>
+    <view class="sheet-close" bindtap="closeSheet">✕</view>
+    <scroll-view scroll-y class="sheet-body">
+      <block wx:if="{{inWindow}}">
+        <view class="sec-title serif">今日宜忌</view>
+        <view class="yiji">
+          <view class="yj yiji-yi">
+            <text class="yj-title serif">宜</text>
+            <view class="yj-tags">
+              <text class="yj-tag" wx:for="{{alm.yi}}" wx:key="*this">{{item}}</text>
+            </view>
+          </view>
+          <view class="yj yiji-ji">
+            <text class="yj-title serif">忌</text>
+            <view class="yj-tags">
+              <text class="yj-tag" wx:for="{{alm.ji}}" wx:key="*this">{{item}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="sec-title serif">冲煞 · 胎神</view>
+        <view class="block">
+          <view class="kv"><text class="k">冲煞</text><text class="v">{{alm.chongDesc}}，煞{{alm.sha}}方——对属{{alm.chong}}的人不太有利，向{{alm.sha}}方行事多留意</text></view>
+          <view class="kv"><text class="k">胎神</text><text class="v">{{alm.taiShen}}</text></view>
+          <view class="kv"><text class="k">幸运数字</text><text class="v">{{alm.luckyNums[0]}}、{{alm.luckyNums[1]}}</text></view>
+        </view>
+
+        <view class="sec-title serif">吉神方位</view>
+        <view class="pos-grid">
+          <view class="pos" wx:for="{{alm.positions}}" wx:key="name">
+            <text class="pos-name">{{item.name}}</text>
+            <text class="pos-dir serif">{{item.dir}}</text>
+          </view>
+        </view>
+
+        <view class="sec-title serif">今日吉时</view>
+        <view class="jishi">
+          <view class="js-item" wx:for="{{alm.jishi}}" wx:key="key">
+            <text class="js-zhi serif">{{item.zhi}}时</text>
+            <text class="js-range">{{item.range}}</text>
+          </view>
+        </view>
+      </block>
+      <view class="block" wx:else><text class="v">当日黄历明细不在数据窗口内（2026-2028），仅显示生肖运势与穿衣。</text></view>
+
+      <view class="sec-title serif">五行穿衣指南</view>
+      <view class="dress dress-{{item.gradeKey}}" wx:for="{{dress}}" wx:key="label">
+        <view class="dress-head">
+          <text class="dress-grade dress-grade-{{item.gradeKey}}">{{item.grade}}</text>
+          <text class="dress-label serif">{{item.label}}</text>
+          <text class="dress-elem">{{item.elem}}</text>
+          <text class="dress-tagline">{{item.tagline}}</text>
+        </view>
+        <view class="dress-colors">
+          <view class="dc" wx:for="{{item.colors}}" wx:for-item="c" wx:key="name">
+            <view class="dc-dot" style="background: {{c.hex}};"></view>
+            <text class="dc-name">{{c.name}}</text>
+          </view>
+        </view>
+        <text class="dress-note">{{item.note}}</text>
+        <text class="dress-gems tiny">配饰参考：{{item.gems}}</text>
+      </view>
+      <view class="sheet-foot-pad"></view>
+    </scroll-view>
+  </view>
+
+  <zodiac-picker
+    show="{{showPicker}}"
+    current="{{myBranch}}"
+    bind:select="onZodiacSelect"
+    bind:close="onPickerClose"
+  />
+</view>

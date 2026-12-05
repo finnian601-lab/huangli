@@ -1,0 +1,274 @@
+/* 暗夜鎏金国潮：夜空底 · 银白月面卡 · 鎏金文字 · 衬线（与小程序同款） */
+:root {
+  --paper: #05070d;
+  --card: rgba(16, 27, 46, 0.78);
+  --ink: #f2ead9;
+  --ink-2: #c4cad6;
+  --ink-3: #8b94a3;
+  --red: #e08b76;
+  --red-deep: #b35940;
+  --gold: #e2c68c;
+  --gold-deep: #a5814a;
+  --gold-soft: #b99a55;
+  --green: #8fce9f;
+  --line: rgba(212, 175, 55, 0.22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* 根底色画在 html（画布层），body 必须透明——body 自身背景会盖住负 z-index 的背景图层 */
+html { background: #05070d; overflow-x: hidden; overscroll-behavior-y: contain; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: var(--ink); background: transparent; font-size: 15px; line-height: 1.6;
+}
+.serif { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; }
+
+/* 夜空背景（与 demo 同款层叠）：底色兜底 → 背景图 → 压暗 → 星尘 canvas，全部负 z，body 透明才可见 */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -4;
+  background: radial-gradient(1200px 800px at 50% 20%, #0e1c31 0%, #070b14 55%, #030408 100%);
+}
+.bg-img {
+  position: fixed; inset: 0; z-index: -3;
+  background: url('assets/bg.jpg') center 22%/cover no-repeat, linear-gradient(180deg, #0d1b2e 0%, #05070d 70%);
+  filter: saturate(1.05);
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.55) 0%, rgba(5, 7, 13, 0) 12%, rgba(5, 7, 13, 0) 55%, rgba(5, 7, 13, 0.75) 100%);
+}
+/* 40 颗缓慢上浮的金色光尘（demo 同款，app.js 绘制） */
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+#app { max-width: 480px; margin: 0 auto; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); }
+
+/* 头部（demo 同款）：金线夹注星期 · 鎏金大字农历 · 干支细行 */
+.head { text-align: center; margin: 10px 0 6px; }
+.topline { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink-2); font-size: 14px; letter-spacing: 2px; }
+.topline::before, .topline::after { content: ''; width: 26px; height: 1px; }
+.topline::before { background: linear-gradient(90deg, transparent, var(--gold-soft)); }
+.topline::after { background: linear-gradient(90deg, var(--gold-soft), transparent); }
+.date-big { margin-top: 8px; font-size: 26px; color: #f0d78c; font-weight: 700; letter-spacing: 6px; text-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
+.date-sub { margin-top: 7px; font-size: 13px; color: var(--ink-3); letter-spacing: 3px; }
+.date-sub b { color: #7ea8c4; font-weight: 500; }
+
+/* ===== Coverflow 生肖轮盘 ===== */
+/* .cf-wrap 是卡牌区的裁剪框：上下贴卡牌区（今天那张飞过顶边后消失、明天那张从底边升上来），
+   左右伸到屏幕边——用 -18px 外边距抵消 #app 的左右留白，两侧牌堆露出的部分照旧不被裁掉。
+   它同时把卡牌区抬到「明日卡」的页面遮罩之上（遮罩只压暗页面的其它部分） */
+.cf-wrap { position: relative; z-index: 2; margin: 0 -18px; padding: 0 18px; overflow: hidden; }
+/* touch-action: none 必须一直设到卡面里的每个元素：手指落在正文上时，浏览器只看从正文到
+   最近那层可滚动容器之间的 touch-action，不再往上找。只设在外层的话，落在正文上的上滑会被
+   浏览器当成它自己的滚动手势而打断（2026-11-30 手机上实测踩到）。
+   user-select: none——鼠标拖动时不要选中卡面上的文字 */
+.cf-stage, .cf-stage * { touch-action: none; }
+.cf-stage { position: relative; width: 100%; height: 500px; perspective: 800px; -webkit-user-select: none; user-select: none; }
+.cf-stage.cf-anim .cf-card { transition: transform .45s cubic-bezier(.2,.7,.3,1), opacity .45s ease; }
+.cf-card { position: absolute; top: 30px; left: 50%; width: 310px; max-width: 82vw; height: 440px; margin-left: -155px; transform-style: preserve-3d; transform-origin: 50% 78%; cursor: pointer; }
+.cf-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.3,1); }
+.cf-inner.cf-flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: 20px;
+}
+
+/* 默认面：银白月面（参考游戏界面的银白聚光光池质感） */
+.cf-front {
+  padding: 20px 20px 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 26%),
+    radial-gradient(140% 110% at 50% 4%, #ffffff 0%, #f0f4f9 28%, #dce4ed 52%, #c2cfdb 72%, #9fb0c1 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow:
+    0 0 30px rgba(214, 226, 242, 0.32),
+    0 0 75px rgba(214, 226, 242, 0.12),
+    0 10px 25px rgba(0, 0, 0, 0.5);
+}
+.cf-front::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(88, 108, 134, 0.38); border-radius: 10px; pointer-events: none; }
+.cf-seal-wrap { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* 月周金尘：环绕圆章的细碎金色光点 */
+.cf-seal-wrap::before {
+  content: '';
+  position: absolute; left: 50%; top: 50%; width: 230px; height: 230px;
+  transform: translate(-50%, -56%); border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle 2px at 8% 26%, rgba(212, 175, 55, 0.85) 99%, transparent),
+    radial-gradient(circle 1.5px at 88% 18%, rgba(212, 175, 55, 0.7) 99%, transparent),
+    radial-gradient(circle 1.5px at 94% 62%, rgba(212, 175, 55, 0.55) 99%, transparent),
+    radial-gradient(circle 2px at 14% 74%, rgba(212, 175, 55, 0.6) 99%, transparent),
+    radial-gradient(circle 1.5px at 50% 4%, rgba(212, 175, 55, 0.75) 99%, transparent),
+    radial-gradient(circle 1px at 30% 12%, rgba(255, 255, 255, 0.95) 99%, transparent),
+    radial-gradient(circle 1px at 72% 88%, rgba(212, 175, 55, 0.5) 99%, transparent);
+}
+.seal {
+  width: 130px; height: 130px; border-radius: 50%;
+  border: 2px solid rgba(232, 204, 143, 0.9);
+  background: radial-gradient(circle at 50% 38%, #24384f 0%, #16233a 62%, #0d1728 100%);
+  box-shadow: 0 0 18px rgba(232, 204, 143, 0.28), 0 6px 15px rgba(0, 0, 0, 0.35), inset 0 0 0 5px rgba(232, 204, 143, 0.14);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+}
+.seal-emoji { font-size: 66px; line-height: 1; }
+.zo-char { font-size: 38px; font-weight: 700; color: #22334a; line-height: 1.2; }
+
+/* 翻面：深夜鎏金内容面 */
+.cf-back {
+  transform: rotateY(180deg); padding: 20px 20px 10px; justify-content: flex-start;
+  background:
+    linear-gradient(115deg, rgba(212, 175, 55, 0.05) 0 1px, transparent 1px 8px),
+    linear-gradient(168deg, #182742 0%, #0d1729 62%, #080f1d 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 35px rgba(212, 175, 55, 0.1), 0 10px 25px rgba(0, 0, 0, 0.55);
+}
+.cf-back::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px; pointer-events: none; }
+.zo-row { width: 100%; display: flex; align-items: center; gap: 7px; }
+.zo-emoji { font-size: 24px; line-height: 1.2; }
+.zo-name { font-size: 20px; font-weight: 700; flex: 1; color: var(--ink); line-height: 1.3; }
+.star-line { width: 100%; font-size: 14px; color: var(--gold); margin-top: 6px; }
+/* overflow 用 hidden：正文经过容量实测都能完整显示；做成可滚动的话，手指落在正文上的滑动会被浏览器接管 */
+.fortune-text { width: 100%; font-size: 14.5px; line-height: 1.85; color: #ece5d8; margin-top: 7px; flex: 1; overflow: hidden; white-space: pre-line; }
+/* 「又长、星语行又换行」的少数卡：字号小半档，保证正文不被卡面截断 */
+.fortune-text.compact { font-size: 13.5px; line-height: 1.75; }
+.tier { font-size: 13px; border-radius: 999px; padding: 2px 11px; border: 1px solid; }
+.tier-top { color: #ffb489; border-color: rgba(255, 164, 110, 0.6); background: rgba(255, 140, 80, 0.12); }
+.tier-good { color: var(--gold); border-color: rgba(212, 175, 55, 0.6); background: rgba(212, 175, 55, 0.12); }
+.tier-mid { color: var(--ink-2); border-color: rgba(196, 202, 214, 0.35); background: rgba(196, 202, 214, 0.07); }
+.tier-low { color: #9fb2c8; border-color: rgba(159, 178, 200, 0.45); background: rgba(159, 178, 200, 0.08); }
+/* 翻面提示：正面深金压银面，背面亮金压夜面 */
+.flip-hint { font-size: 13px; letter-spacing: 2px; padding: 5px 0 3px; margin-top: auto; animation: hint-pulse 2.2s ease-in-out infinite; }
+.cf-front .flip-hint { color: #8a6d2c; }
+.cf-back .flip-hint { color: var(--gold); }
+@keyframes hint-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* 窄屏老机型（宽 350px 以下）：正文整体小半档，保证长卡不被卡面截断 */
+@media (max-width: 350px) {
+  .fortune-text { font-size: 13px; line-height: 1.75; }
+  .fortune-text.compact { font-size: 12.5px; }
+}
+
+/* ===== 明天的那张卡：上滑时今天这张向上飞出，它从下方升上来补到原位；点一下或下滑换回 ===== */
+/* 页面其它部分的遮罩：透明度随手势进度走（app.js 每帧设置），停在原位时顺便拦住下面的按钮 */
+.peek-mask { position: fixed; inset: 0; z-index: 1; background: rgba(2, 4, 8, 0.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; pointer-events: none; }
+.peek-mask.on { pointer-events: auto; }
+/* 与卡牌区同一边界的裁剪层：明天的卡从底边升上来，今天那张飞过顶边后消失 */
+.peek-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.peek-veil { position: absolute; inset: 0; background: rgba(2, 4, 8, 0.72); opacity: 0; }
+/* 摆位、尺寸与牌堆正中的那张卡一致；初始停在卡牌区下方待命（位移由 app.js 每帧设置） */
+.peek-card {
+  position: absolute; top: 30px; left: 50%; width: 310px; max-width: 82vw; height: 440px; margin-left: -155px;
+  padding: 20px 20px 10px; border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  background:
+    linear-gradient(115deg, rgba(212, 175, 55, 0.05) 0 1px, transparent 1px 8px),
+    linear-gradient(168deg, #182742 0%, #0d1729 62%, #080f1d 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 45px rgba(212, 175, 55, 0.14), 0 16px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(480px);
+}
+.peek-card::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px; pointer-events: none; }
+.peek-card .flip-hint { color: var(--gold); }
+.peek-tag { font-size: 11px; letter-spacing: 2px; line-height: 1.5; color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 999px; padding: 0 9px; background: rgba(212, 175, 55, 0.1); }
+
+/* ===== 底部导航（demo 同款：图标 + 细字） ===== */
+.nav { display: flex; align-items: center; justify-content: space-around; padding: 2px 14px 4px; }
+.nav-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; color: var(--ink-2); font-size: 11px; letter-spacing: 2px; cursor: pointer; padding: 8px 16px; font-family: inherit; border-radius: 12px; transition: color .2s, background .2s; }
+.nav-btn svg { width: 20px; height: 20px; stroke: #8a7440; transition: stroke .2s; }
+.nav-btn:hover, .nav-btn:active { color: #f0d78c; background: rgba(212, 175, 55, 0.07); }
+.nav-btn:hover svg, .nav-btn:active svg { stroke: #f0d78c; }
+
+/* ===== 底部滑出面板（demo 同款）：遮罩淡入 + 面板上滑 ===== */
+.mask { position: fixed; inset: 0; z-index: 100; background: rgba(2, 4, 8, 0.66); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.mask.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 101;
+  background: rgba(7, 12, 22, 0.97);
+  border: 1px solid rgba(212, 175, 55, 0.22); border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  transform: translateY(105%); transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+}
+.sheet.open { transform: translateY(0); }
+.grip { width: 38px; height: 3px; border-radius: 3px; background: rgba(212, 175, 55, 0.4); margin: 0 auto 12px; }
+.sheet-title { font-size: 15px; color: #f0d78c; letter-spacing: 3px; text-align: center; margin-bottom: 12px; }
+.sheet-sub { font-size: 11px; color: var(--ink-3); text-align: center; letter-spacing: 1px; margin: -6px 0 12px; }
+.sheet-close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: var(--ink-3); font-size: 20px; cursor: pointer; padding: 4px 8px; line-height: 1; font-family: inherit; }
+.sheet-close:hover { color: #f0d78c; }
+.sheet-body { max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* 生肖选择网格 */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cell { background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 10px; padding: 10px 0 7px; text-align: center; cursor: pointer; transition: all .2s; }
+.cell:active { background: rgba(212, 175, 55, 0.12); }
+.cell.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.18); }
+.cell-emoji { font-size: 26px; display: block; }
+.cell-name { font-size: 13px; display: block; margin-top: 3px; }
+.cell-zhi { font-size: 10px; color: var(--ink-3); letter-spacing: 2px; }
+.cell.active .cell-zhi { color: var(--gold); }
+
+/* 通用卡片 */
+.block { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.sec-title { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 10px; display: flex; align-items: center; }
+.sec-title::before { content: ''; width: 5px; height: 16px; background: var(--gold); border-radius: 3px; margin-right: 8px; }
+
+/* 排行 */
+.group-head { display: flex; align-items: center; gap: 6px; margin: 16px 0 8px; }
+.gdot { width: 9px; height: 9px; border-radius: 50%; }
+.gdot-top { background: var(--red); } .gdot-good { background: var(--gold); }
+.gdot-mid { background: #8b94a3; } .gdot-low { background: #55677e; }
+.group-name { font-size: 15px; font-weight: 600; }
+.group-count { font-size: 11px; color: var(--ink-3); }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.item.mine { border-color: var(--red); box-shadow: 0 4px 14px rgba(224, 139, 118, 0.16); }
+.item-row { display: flex; align-items: center; gap: 7px; }
+.no { font-size: 13px; font-weight: 700; color: var(--gold); width: 48px; }
+.item.mine .no { color: var(--red); }
+.emoji { font-size: 20px; }
+.name { font-size: 15px; font-weight: 600; }
+.mine-tag { font-size: 10px; color: #fbf6ea; background: var(--red-deep); border-radius: 4px; padding: 1px 6px; }
+.arrow { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+.item .star-line { margin-top: 4px; }
+.item .text { display: none; font-size: 13.5px; line-height: 1.75; color: var(--ink); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); white-space: pre-line; }
+.item.open .text { display: block; }
+
+/* 黄历 */
+.yiji { display: flex; gap: 10px; }
+.yj { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.yj-title { font-size: 20px; font-weight: 700; display: block; margin-bottom: 7px; }
+.yiji-yi .yj-title { color: var(--green); } .yiji-ji .yj-title { color: var(--red); }
+.yj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.yj-tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(5, 7, 13, 0.5); color: var(--ink-2); }
+.yiji-yi .yj-tag { color: var(--green); background: rgba(74, 124, 89, 0.14); }
+.yiji-ji .yj-tag { color: var(--red); background: rgba(168, 64, 47, 0.14); }
+.kv { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.kv:last-child { border-bottom: none; }
+.k { flex-shrink: 0; width: 64px; font-size: 13px; color: var(--ink-3); }
+.v { font-size: 13.5px; }
+.pos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pos { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 0; text-align: center; }
+.pos-name { font-size: 12px; color: var(--ink-3); display: block; }
+.pos-dir { font-size: 17px; font-weight: 700; color: var(--red); }
+.jishi { display: flex; flex-wrap: wrap; gap: 8px; }
+.js-item { background: rgba(5, 7, 13, 0.5); border-radius: 8px; padding: 6px 10px; text-align: center; }
+.js-zhi { font-size: 14px; font-weight: 600; color: var(--gold); display: block; }
+.js-range { font-size: 10px; color: var(--ink-3); }
+.dress { border-left: 4px solid var(--gold-soft); }
+.dress.g1 { border-left-color: var(--red); } .dress.g2 { border-left-color: var(--gold-soft); }
+.dress.g3 { border-left-color: #8b94a3; } .dress.g4 { border-left-color: #6e8296; } .dress.g5 { border-left-color: #55677e; }
+.dress-head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.dress-grade { font-size: 12px; color: #fbf6ea; background: var(--gold-deep); border-radius: 4px; padding: 1px 6px; }
+.dress-grade.g1 { background: var(--red-deep); } .dress-grade.g4, .dress-grade.g5 { background: #55677e; }
+.dress-label { font-size: 16px; font-weight: 700; }
+.dress-elem { font-size: 11px; color: var(--ink-3); }
+.dress-tagline { margin-left: auto; font-size: 12px; color: var(--gold); }
+.dress-colors { display: flex; flex-wrap: wrap; gap: 9px; margin: 9px 0; }
+.dc { display: flex; align-items: center; gap: 4px; }
+.dc-dot { width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); }
+.dc-name { font-size: 12px; color: var(--ink-2); }
+.dress-note { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+.dress-gems { font-size: 11px; color: var(--ink-3); margin-top: 5px; }
+
+.foot { text-align: center; margin-top: 14px; }
+.wish { font-size: 13px; color: var(--gold); letter-spacing: 2px; }
+.disclaimer { font-size: 11px; color: var(--ink-3); margin-top: 10px; }

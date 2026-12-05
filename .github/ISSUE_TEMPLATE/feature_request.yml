@@ -1,0 +1,11 @@
+name: 改进建议
+description: 提出使用体验、文档或实现方面的建议
+body:
+  - type: textarea
+    attributes:
+      label: 希望解决什么问题
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 建议的做法
