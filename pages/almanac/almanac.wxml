@@ -82,6 +82,6 @@
     <text class="dress-gems tiny">配饰参考：{{item.gems}}</text>
   </view>
 
-  <view class="wish serif">愿 国泰民安 · 风调雨顺 · 家和人乐 · 各得其所</view>
+  <view class="wish serif">愿　国安民丰　时和岁稔　普天均乐　四海同春</view>
   <view class="disclaimer">内容源自传统黄历民俗，仅供娱乐参考</view>
 </view>
