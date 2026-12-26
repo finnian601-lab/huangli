@@ -6,7 +6,9 @@
 
 **[在线体验](https://finnian601-lab.github.io/huangli/)** · [本地运行](#本地运行) · [规则与数据](docs/RULES.md) · [反馈问题](https://github.com/finnian601-lab/huangli/issues)
 
-![黄历实际界面：生肖卡片、今日黄历与十二生肖总览](docs/images/overview.png)
+![浮天 · 生肖日运](tools/h5/assets/social-preview.jpg)
+
+网页版首次打开为**浮天**。点右上角的山水图标即可在**浮天**与**晚汀**之间切换。当前看的生肖、牌面和明日预览会保留。浏览器允许存储时，下次会打开上回选的画面。
 
 ## 可以做什么
 
@@ -16,9 +18,7 @@
 - **五行穿衣**：查看当日五行对应的配色建议。
 - **记住自己的生肖**：选择保存在当前浏览器，无需提供生日或创建账号。
 
-![切换生肖、翻卡与查看明日的实际操作](docs/images/interaction.gif)
-
-截图与演示记录于 2026-12-05；每日结果会随日期变化。
+[早期版本的翻牌演示](docs/images/interaction.gif)记录于 2026-12-05。每日结果随日期变化。
 
 ## 项目特点
 
@@ -79,7 +79,7 @@ docs/                  规则、维护说明和真实界面素材
 
 | 项目 | 当前值 |
 | --- | --- |
-| 项目发布版本 | `1.0.0` |
+| 项目发布版本 | `1.1.0` |
 | 当前引擎 | `v1` / `zodiac-v1.0.0` |
 | 文案库 | `copy-v1.3.2` |
 | 完整黄历数据 | 2026-01-01 至 2028-12-31，共 1096 天 |
@@ -93,6 +93,6 @@ docs/                  规则、维护说明和真实界面素材
 
 欢迎通过 [Issue](https://github.com/finnian601-lab/huangli/issues) 反馈问题，也欢迎改进文档、兼容性和工具。提交前请阅读[贡献说明](CONTRIBUTING.md)。
 
-项目由作者借助 AI 完成开发、文案与图片创作。本次公开整理保留现有内容和视觉。项目自有代码、文档、文案及图片按 [MIT License](LICENSE) 提供；第三方依赖保留各自声明，见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) 和[素材说明](docs/ASSETS.md)。
+项目由作者借助 AI 完成开发、文案与图片创作。网页 1.1.0 更新了画面，保留历日、规则和文案。项目自有代码、文档、文案及图片按 [MIT License](LICENSE) 提供；第三方依赖保留各自声明，见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) 和[素材说明](docs/ASSETS.md)。
 
 历史参考文章全文、私人开发记录、账号配置与本机备份不在公开仓库中。旧版兼容测试与当前规则测试各自独立，旧公众号的名次或人数不作为当前规则的验收标准。

@@ -5,3 +5,5 @@
 *.webp binary
 *.mp4 binary
 *.zip binary
+*.woff2 binary
+*.ttf binary

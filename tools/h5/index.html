@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-art="sea">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,12 +17,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{SITE_URL}}">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preload" as="image" href="assets/bg.jpg">
+  <link rel="preload" as="font" href="assets/title.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="bg-img"></div>
   <canvas id="stars"></canvas>
+  <button id="artSwitch" type="button" aria-label="浮天，切换至晚汀" title="切换至晚汀" disabled>
+    <svg width="19" height="18" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 14 8 6l5 6 3-3 4 5M3 17h16"/><circle cx="15.5" cy="4.5" r="1.6"/>
+    </svg>
+    <span>浮天</span>
+  </button>
+  <span id="artNote" role="status"></span>
   <div id="app">
     <header class="head">
       <div id="topline" class="topline serif"></div>
@@ -100,5 +107,6 @@
   </section>
 
   <script src="app.js"></script>
+  <script src="art.js"></script>
 </body>
 </html>

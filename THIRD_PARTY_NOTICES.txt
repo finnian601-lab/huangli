@@ -52,8 +52,14 @@ SOFTWARE.
 
 Project assets and copy
 The project owner confirmed on 2026-12-05 that the project text and image assets
-were created with AI. The original background and authored copy are preserved.
+were created with AI. The original authored copy is preserved. The two H5 landscapes and zodiac
+atlases were made for this project with generative AI.
 Project-owned code, documentation, text and image assets are offered under the
 root MIT license to the extent the project owner can grant those rights.
 Zodiac emoji are rendered by the visitor's operating system; no emoji font is bundled.
 Historical third-party article snapshots are not distributed with this repository.
+
+H5 font subsets, distributed under the SIL Open Font License 1.1
+Ma Shan Zheng — tools/h5/assets/title.ttf (see assets/mashanzheng_OFL.txt)
+Noto Serif SC — tools/h5/assets/body.woff2 (see assets/notoserifsc_OFL.txt)
+The two font licenses are included in the deployed assets directory.
