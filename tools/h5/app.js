@@ -494,12 +494,12 @@ function bindGestures() {
   el('peekMask').addEventListener('click', tapToReturn);
 }
 
+// 侧牌带缩放。只按未变形的牌宽量横拨距离，在宽屏保留原来的手势行程。
 function calibrate() {
-  if (cardNodes[0] && cardNodes[0].root.getBoundingClientRect) {
-    const w = cardNodes[0].root.getBoundingClientRect().width;
-    if (w > 0) cardPx = w * 0.72;
-  }
+  const w = cardNodes[0] && cardNodes[0].root.offsetWidth;
+  if (w > 0) cardPx = Math.min(310,w) * 0.72;
 }
+if (typeof window !== 'undefined') window.addEventListener('resize', calibrate);
 
 function renderRanking() {
   const parts = day.groups.map(function (g) {
