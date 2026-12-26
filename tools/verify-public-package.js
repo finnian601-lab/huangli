@@ -22,7 +22,12 @@ assert.ok(html.includes(require('../site.config.json').repositoryUrl));
   assert.equal(version[name], name + '.' + digest + '.' + extension);
   assert.ok(html.includes(version[name]), 'HTML must load the current hashed asset');
 });
-['LICENSE', 'THIRD_PARTY_NOTICES.txt', 'favicon.svg', 'assets/bg.jpg', 'assets/social-preview.jpg'].forEach(function (file) {
+const art = fs.readFileSync(path.join(dist, version.art));
+assert.equal(version.art, 'art.' + crypto.createHash('sha256').update(art).digest('hex').slice(0, 8) + '.js');
+assert.ok(html.includes(version.art) && html.includes('id="artSwitch"'));
+const visualAssets = ['sea.webp','forms.webp','bank.webp','jade.webp','body.woff2','title.ttf',
+  'notoserifsc_OFL.txt','mashanzheng_OFL.txt'].map(name => 'assets/' + name);
+[...visualAssets, 'LICENSE', 'THIRD_PARTY_NOTICES.txt', 'favicon.svg', 'assets/bg.jpg', 'assets/social-preview.jpg'].forEach(function (file) {
   assert.ok(fs.statSync(path.join(dist, file)).size > 0, 'missing public asset: ' + file);
 });
 ['project.config.json', 'project.private.config.json', 'package.json', 'README.md', '.git', 'editorial', '_samples'].forEach(function (file) {
@@ -50,7 +55,7 @@ async function main() {
       const page = await fetch(url + prefix);
       assert.equal(page.status, 200);
       assert.equal(await page.text(), html);
-      for (const file of [version.app, version.style, 'assets/bg.jpg', 'favicon.svg', 'version.json', 'assets/social-preview.jpg']) {
+      for (const file of [version.app, version.style, version.art, ...visualAssets, 'assets/bg.jpg', 'favicon.svg', 'version.json', 'assets/social-preview.jpg']) {
         const asset = await fetch(url + prefix + file);
         assert.equal(asset.status, 200, prefix + file);
         assert.ok(Number(asset.headers.get('content-length')) > 0);

@@ -30,7 +30,7 @@ esbuild.buildSync({
 });
 
 // Only portable public assets belong in the build; domain verification is host-specific.
-['index.html', 'style.css', 'favicon.svg'].forEach(function (f) {
+['index.html', 'style.css', 'art.js', 'favicon.svg'].forEach(function (f) {
   fs.copyFileSync(path.join(src, f), path.join(dist, f));
 });
 ['LICENSE', 'THIRD_PARTY_NOTICES.txt'].forEach(function (f) {
@@ -49,6 +49,8 @@ function hashOf(name) {
   return crypto.createHash('sha256').update(fs.readFileSync(path.join(dist, name))).digest('hex').slice(0, 8);
 }
 const appHashed = 'app.' + hashOf('app.js') + '.js';
+const artHashed = 'art.' + hashOf('art.js') + '.js';
+fs.renameSync(path.join(dist, 'art.js'), path.join(dist, artHashed));
 const cssHashed = 'style.' + hashOf('style.css') + '.css';
 fs.copyFileSync(path.join(dist, 'app.js'), path.join(dist, appHashed));
 fs.copyFileSync(path.join(dist, 'style.css'), path.join(dist, cssHashed));
@@ -67,6 +69,7 @@ Object.keys(replacements).forEach(function (key) {
 });
 html = html.replace('href="style.css"', 'href="' + cssHashed + '"');
 html = html.replace('src="app.js"', 'src="' + appHashed + '"');
+html = html.replace('src="art.js"', 'src="' + artHashed + '"');
 fs.writeFileSync(path.join(dist, 'index.html'), html, 'utf8');
 const pkg = require('../package.json');
 fs.writeFileSync(path.join(dist, 'version.json'), JSON.stringify({
@@ -76,10 +79,11 @@ fs.writeFileSync(path.join(dist, 'version.json'), JSON.stringify({
   commit: process.env.GITHUB_SHA || null,
   app: appHashed,
   style: cssHashed,
+  art: artHashed,
 }, null, 2) + '\n');
 
-const size = fs.readdirSync(dist).reduce(function (sum, f) {
-  return sum + fs.statSync(path.join(dist, f)).size;
+const size = fs.readdirSync(dist, {recursive:true}).reduce(function (sum, f) {
+  const stat = fs.statSync(path.join(dist, f)); return sum + (stat.isFile() ? stat.size : 0);
 }, 0);
 console.log('H5 构建完成 →', dist);
 console.log('资源引用:', appHashed, '|', cssHashed, '| 总体积', (size / 1024).toFixed(1) + ' KB');
