@@ -25,7 +25,16 @@ assert.ok(html.includes(require('../site.config.json').repositoryUrl));
 const art = fs.readFileSync(path.join(dist, version.art));
 assert.equal(version.art, 'art.' + crypto.createHash('sha256').update(art).digest('hex').slice(0, 8) + '.js');
 assert.ok(html.includes(version.art) && html.includes('id="artSwitch"'));
-const visualAssets = ['sea.webp','forms.webp','bank.webp','jade.webp','body.woff2','title.ttf',
+for (const [key, hash] of Object.entries({
+  portrait: 'ea2f4adda6d08404ded86785d4d34fa2477cbe426b24e4a89a94df236022f342',
+  panorama: '238b8d0933b0a6fe51246c6d7d4a9fd58e867f4ee5068cc619f650861d48f11d'
+})) {
+  const file = 'assets/' + key + '.webp';
+  assert.ok(art.includes(file));
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dist, file))).digest('hex'), hash);
+}
+assert.ok(!art.includes('jadeTools') && !html.includes('jadeTools'));
+const visualAssets = ['sea.webp','forms.webp','bank.webp','jade.webp','panorama.webp','portrait.webp','body.woff2','title.ttf',
   'notoserifsc_OFL.txt','mashanzheng_OFL.txt'].map(name => 'assets/' + name);
 [...visualAssets, 'LICENSE', 'THIRD_PARTY_NOTICES.txt', 'favicon.svg', 'assets/bg.jpg', 'assets/social-preview.jpg'].forEach(function (file) {
   assert.ok(fs.statSync(path.join(dist, file)).size > 0, 'missing public asset: ' + file);

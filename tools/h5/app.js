@@ -26,8 +26,13 @@ let pos = 0;
 let hasZodiac = false;
 let tomorrow = null;   // 明天那一整天（本地按规则算出，不联网）；拿不到时上滑不生效、也不显示提示
 
+// 存储被浏览器禁用或已满时，本页仍能读取日运并在换日后保留本次选择。
+let temporaryBranch = -1;
 function getMyBranch() {
-  const v = localStorage.getItem(KEY_ZODIAC);
+  if (temporaryBranch >= 0) return temporaryBranch;
+  let v;
+  try { v = localStorage.getItem(KEY_ZODIAC); }
+  catch { return myBranch; }
   const n = parseInt(v, 10);
   return isNaN(n) || n < 0 || n > 11 ? -1 : n;
 }
@@ -603,7 +608,10 @@ function openPicker() {
   Array.prototype.forEach.call(grid.querySelectorAll('.cell'), function (node) {
     node.addEventListener('click', function () {
       myBranch = parseInt(node.getAttribute('data-b'), 10);
-      localStorage.setItem(KEY_ZODIAC, String(myBranch));
+      try {
+        localStorage.setItem(KEY_ZODIAC, String(myBranch));
+        temporaryBranch = -1;
+      } catch { temporaryBranch = myBranch; }
       hasZodiac = true;
       closeSheets();
       pos = myBranch; // 选完滑到我的生肖

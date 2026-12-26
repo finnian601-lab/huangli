@@ -8,7 +8,8 @@
 | 运势文案 | `editorial/copy-library.authored.json` | 当前为 `copy-v1.3.2`，运行副本在 `data/copy-v1-library.js` |
 | 其他既有展示文字 | 页面、共享引擎与样式中的文字 | 保留原产品内容 |
 | 浮天 | `tools/h5/assets/sea.webp`、`forms.webp` | 海天与十二生肖轮廓，画面按手势取光 |
-| 晚汀 | `tools/h5/assets/bank.webp`、`jade.webp` | 苇岸与十二生肖玉雕 |
+| 晚汀 | `tools/h5/assets/panorama.webp`、`portrait.webp`、`jade.webp` | 新远湖横幅、竖幅及十二生肖玉雕。按布局加载一幅外景，牌内烟波、受光和倒影由网页绘制 |
+| 晚汀牌背与预览 | `tools/h5/assets/bank.webp` | 沿用 1.1.0 的苇岸底纹 |
 | 网页字体 | `tools/h5/assets/title.ttf`、`body.woff2` | Ma Shan Zheng、Noto Serif SC 子集，各自的 OFL 1.1 许可随字体分发 |
 | 其他生肖图标 | 系统 emoji | 由设备字体渲染 |
 | 界面截图与操作演示 | `docs/images/` | 初版操作记录，2026 年 12 月 5 日 |
