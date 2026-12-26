@@ -371,7 +371,6 @@ background:linear-gradient(calc(var(--line) - 25deg),#91a9cc99,#afe4fb00 24%,#ff
 /* 第二幅，近处能看见苇芒，玉的底下留一片空水。 */
 [data-art=bank] .cf-front{background:radial-gradient(ellipse 90% 105% at var(--sx) var(--sy),#517579,#193942 50%,transparent 80%),linear-gradient(165deg,#203941,#0a252c 55%,#283f40 75%,#041d26);color:#fff4d5}
 [data-art=bank] .face.cf-front{box-shadow:inset 0 0 0 1px #f7e4b9,inset 0 0 0 2px #132730,inset 0 0 15px #d3e6e452,0 2px #927b57,0 4px #182b2c,0 12px 22px #03141785}
-[data-art=bank] .cf-front .rim{opacity:.64}
 [data-art=bank] .cf-front:after{opacity:.46}
 [data-art=bank] .cf-front .wash img{opacity:.88;mix-blend-mode:normal;object-position:13% 60%;filter:saturate(.72);-webkit-mask-image:linear-gradient(transparent 26%,#0008 46%,black 70%,#0006)}
 [data-art=bank] .wash:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#06141514 77%,#06161ce8 100%)}
@@ -551,3 +550,59 @@ html[data-pending] .seal-emoji{visibility:hidden}
 }
 @media(min-width:900px){#artSwitch{top:2.7vh;right:3.4vw;font-size:15px;gap:8px}}
 html[data-pending] .cf-front .seal-emoji{visibility:hidden}
+
+/* 晚汀 · 烟波与玉雕 */
+[data-art=bank] .cf-seal-wrap{z-index:2}
+[data-art=bank] .seal{isolation:isolate}
+[data-art=bank] .jewel{filter:none;z-index:1}
+[data-art=bank] .cf-front{background:
+ radial-gradient(ellipse 86% 88% at var(--sx) var(--sy),#48666775,transparent 80%),
+ linear-gradient(162deg,#173439,#061719 54%,#0a2126 81%,#07191c)}
+[data-art=bank] .cf-front .flip-hint{z-index:3}
+[data-art=bank] .zo-char{top:8.4%;font-size:36px}
+[data-art=bank] .seal{width:var(--extent)}
+[data-art=bank] .seal{top:var(--waterline);transform:translate(-50%,var(--bottom))}
+.reflection{display:none;position:absolute;left:-25%;top:calc(-1 * var(--bottom) - 6.25%);width:150%;height:auto;pointer-events:none}
+[data-art=bank] .reflection{display:block}
+[data-art=bank] .cf-front .flip-hint{color:#f1dfbf;text-shadow:0 1px 4px #061d1c}
+[data-art=bank] .rim{opacity:.83;background:linear-gradient(var(--line),#c29055 0%,#fff1cb 12%,#c9bfa1 21%,#5c775e 41%,#bd966b 56%,#fff4d6 72%,#8ca5a1 90%,#fff2c7) border-box}
+[data-art=bank] .cf-front:after{opacity:.37;inset:5px}
+[data-art=bank] .edge{opacity:.3}
+[data-art=bank] .cf-front .wash img.farwater{display:block;opacity:calc(.46 + var(--focus) * .46);object-position:center;filter:blur(.34px);transform:translateY(var(--coastline)) scale(1.08);-webkit-mask-image:none}
+[data-art=bank] .wash:after{
+ background:radial-gradient(ellipse 46% 17% at 72% 55%,rgba(4,31,33,var(--dim)),transparent 91%),linear-gradient(#001b2075,transparent 41%,transparent 62%,#0423262a 70%,#031316bf 90%,#04191eeb),
+ radial-gradient(ellipse 80% 76% at 50% 53%,transparent 35%,#00171751 87%,#01191dcf)}
+
+[data-art=bank] .cf-front .wash{clip-path:inset(0 round var(--edge));background:#081f23}
+.light-pane{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+[data-art=bank] .light-pane{display:block}
+[data-art=bank] .cf-front .wash:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
+ opacity:var(--anglePower,0);box-shadow:inset 0 0 0 1px #ffedc582,inset 0 0 13px #b3d9ce63;
+ -webkit-mask-image:radial-gradient(ellipse 88% 66% at var(--sx) var(--sy),black,transparent 87%)
+}
+
+/* 新远湖 · 竖幅沿牌顶取景，横幅保留左岸山势 */
+[data-art=bank] .bg-img{background:linear-gradient(#06221f,#092a2b 48%,#051f21);--picH:max(133.34vw,70svh)}
+[data-art=bank] .bg-img :is(#world,#water){position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+[data-art=bank] .bg-img:not(.tall) #world{object-position:31% 49%}
+[data-art=bank] .bg-img.tall #world{
+ display:block;height:var(--picH);top:calc(var(--shoreY,22svh) - var(--picH)*.21);object-position:26% 50%;
+ mask-image:linear-gradient(transparent,#000 3%,#000 78%,transparent 100%)
+}
+[data-art=bank] body:after{
+ background:linear-gradient(#041d2561,transparent 21%,#041a203d 38%,#0317220d 68%,#01122087 89%,#011217be)}
+[data-art=bank] .head{position:relative;isolation:isolate;background:none}
+[data-art=bank] .head::before{content:"";position:absolute;inset:-12px -15px -24px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 53% 45% at 50% 59%,#03181ec2,#031b2277 62%,transparent)}
+[data-art=bank] .bg-img.tall #water{
+ display:block;object-position:26% 50%;height:var(--picH);top:calc(77% - var(--picH)*.40);
+ opacity:.57;mask-image:linear-gradient(transparent 23%,black 35%,black 47%,transparent 69%)
+}
+@media(min-width:900px) and (min-height:520px){
+ [data-art=bank] .head::before{display:none}
+ [data-art=bank] body:after{
+ background:linear-gradient(90deg,#04131a33,transparent 42%,#04171812),
+ linear-gradient(transparent 17%,#0115203b 48%,#0118220f 67%,#0215159e 99%)}
+ [data-art=bank] .head{background:none}
+}
